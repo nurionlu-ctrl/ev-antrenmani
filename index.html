@@ -182,6 +182,7 @@ main[hidden]{display:none}
    </div>
    <div class="rest"><button class="main" id="hkGo">Sağlık'a kaydet</button></div>
    <p class="small" style="margin:6px 0 0">Kalori tahminidir: kilo × süre × 5 MET ölçüsüyle hesaplanır.</p>
+   <p class="small" style="margin:6px 0 0"><a href="kurulum.html">Kestirme kurulumu: ekranlarla adım adım →</a></p>
   </div>
  </section>
 
@@ -233,7 +234,7 @@ main[hidden]{display:none}
   </div>
  </section>
 
- <footer>Uygulama internetsiz açılır; set, sayaç, kayıt ve beslenme bölümü çevrimdışı çalışır. Videolar YouTube'da açıldığı için internet ister. Kayıtlar yalnızca bu telefonda durur: ana ekrandaki simgeden açtığında Safari'deki sekmeden ayrı bir kayıt alanı kullanılır, hep simgeden aç. İkisi Türkçe, diğerleri İngilizce anlatımlı videolar.</footer>
+ <footer><a href="kurulum.html">Sağlık kestirmesi kurulumu</a> · Uygulama internetsiz açılır; set, sayaç, kayıt ve beslenme bölümü çevrimdışı çalışır. Videolar YouTube'da açıldığı için internet ister. Kayıtlar yalnızca bu telefonda durur: ana ekrandaki simgeden açtığında Safari'deki sekmeden ayrı bir kayıt alanı kullanılır, hep simgeden aç. İkisi Türkçe, diğerleri İngilizce anlatımlı videolar.</footer>
 </main>
 
 <main class="wrap" id="pN" hidden>
@@ -280,6 +281,7 @@ main[hidden]{display:none}
    <p class="small" style="margin-top:0">Haftada bir, aynı gün ve sabah aç karnına tartıl.</p>
    <div class="rest" style="margin-top:0"><input type="number" id="wIn" inputmode="decimal" step="0.1" min="40" max="200" placeholder="kg" style="max-width:120px"><button class="main" id="wAdd">Ekle</button><button id="wHk" hidden>Kiloyu Sağlık'a kaydet</button></div>
    <div class="trend" id="wList"></div>
+   <p class="small" style="margin:8px 0 0"><a href="kurulum.html">Sağlık kestirmesi kurulumu →</a></p>
   </div>
  </section>
 </main>
@@ -454,8 +456,8 @@ function renderW(){const W=S.weights||[];const mn=Math.min(...W.map(x=>x.kg)),mx
 $('wAdd').onclick=()=>{const v=parseFloat(String($('wIn').value).replace(',','.'));if(!(v>30&&v<250))return;S.weights=S.weights||[];S.weights.push({d:today(),kg:v,id:'W'+Date.now()});$('nKg').value=v;$('wIn').value='';calc();renderW();save();sync(false);showWHk()};
 
 /* sürüm notu */
-const APPV='2';
-try{const pv=localStorage.getItem('nuri-cal-ver');if(pv&&pv!==APPV){const n=document.createElement('div');n.textContent='Uygulama güncellendi: Sağlık\'a kaydet düğmesi eklendi. Kayıtların yerinde.';n.style.cssText='position:fixed;left:12px;right:12px;top:12px;z-index:40;background:#141516;color:#fff;padding:12px 14px;border-radius:12px;font-weight:600';document.body.appendChild(n);setTimeout(()=>n.remove(),6000)}localStorage.setItem('nuri-cal-ver',APPV)}catch(e){}
+const APPV='3';
+try{const pv=localStorage.getItem('nuri-cal-ver');if(pv&&pv!==APPV){const n=document.createElement('div');n.textContent='Uygulama güncellendi. Kayıtların yerinde.';n.style.cssText='position:fixed;left:12px;right:12px;top:12px;z-index:40;background:#141516;color:#fff;padding:12px 14px;border-radius:12px;font-weight:600';document.body.appendChild(n);setTimeout(()=>n.remove(),6000)}localStorage.setItem('nuri-cal-ver',APPV)}catch(e){}
 
 /* iPhone Sağlık köprüsü (Kestirmeler) */
 const SC='Antrenman Saglik';

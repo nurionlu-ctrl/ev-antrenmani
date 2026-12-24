@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sağlık kestirmesi kurulumu</title>
+<meta name="theme-color" content="#e2312b">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f1,#121314);--ink:light-dark(#141516,#f1f1ee);--mute:light-dark(#5b5f63,#a7abae);--red:#e2312b;--card:light-dark(#fff,#1d1f21);--line:light-dark(#dcdcd6,#33363a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,8vw,44px)}h2{font-size:24px}
+header{background:var(--red);color:#fff;padding:20px 0 16px}
+header a{color:#fff;font-weight:600}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.warn{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:0 12px 12px 0;padding:12px;margin-top:16px}
+.step{margin-top:26px;display:grid;gap:12px}
+.step p{margin:0}
+.en{color:var(--mute);font-size:14px}
+code{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-weight:600}
+/* telefon çizimi */
+.ph{width:100%;max-width:330px;margin:0 auto;border-radius:38px;border:10px solid #1b1c1e;background:#f2f2f7;color:#000;overflow:hidden;font:15px/1.35 -apple-system,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.ph.dk{background:#000;color:#fff}
+.sb{display:flex;justify-content:space-between;padding:8px 18px 4px;font-size:12px;font-weight:600}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:6px 14px 10px;color:#007aff;font-size:15px}
+.nav b{color:#000;font-size:16px}
+.big{font-size:30px;font-weight:700;padding:0 16px 10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 14px 16px}
+.tile{border-radius:14px;padding:12px;color:#fff;font-weight:600;min-height:78px;display:flex;align-items:flex-end}
+.plus{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:24px;color:#007aff;position:relative}
+.hi{outline:3px solid var(--red);outline-offset:3px;border-radius:12px}
+.tab{display:flex;justify-content:space-around;border-top:1px solid #d1d1d6;padding:8px 0 14px;font-size:11px;color:#8e8e93;background:#f9f9f9}
+.tab .on{color:#007aff}
+.body{padding:0 12px 14px;display:grid;gap:8px}
+.act{background:#fff;border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start;font-size:14px}
+.ic{flex:none;width:26px;height:26px;border-radius:7px;display:grid;place-items:center;color:#fff;font-size:14px;font-weight:700}
+.or{background:#ff9500}.gr{background:#8e8e93}.pk{background:#ff2d55}.bl{background:#007aff}
+.pill{display:inline-block;background:#e5f0ff;color:#007aff;border-radius:6px;padding:0 6px;font-weight:600;margin:1px 0}
+.pill.v{background:#ffeeda;color:#c86a00}
+.ind{margin-left:22px}
+.end{font-size:13px;color:#8e8e93;padding-left:4px}
+.title-ed{margin:0 12px 10px;background:#fff;border-radius:12px;padding:12px;display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600}
+.kb{background:#d1d3d9;padding:8px 6px 12px;display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
+.kb span{background:#fff;border-radius:5px;text-align:center;padding:9px 0;font-size:13px}
+.search{margin:4px 12px 10px;background:#e3e3e8;border-radius:10px;padding:8px 10px;color:#8e8e93;font-size:14px}
+.sheet{background:#fff;margin:10px 12px 14px;border-radius:14px;padding:14px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #e5e5ea;font-size:14px}
+.sw{width:42px;height:25px;border-radius:13px;background:#34c759;position:relative}.sw::after{content:"";position:absolute;right:2px;top:2px;width:21px;height:21px;border-radius:50%;background:#fff}
+.btn{display:block;text-align:center;background:#007aff;color:#fff;border-radius:12px;padding:11px;font-weight:600;margin-top:12px}
+footer{margin:34px 0 20px;font-size:14px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <h1>Sağlık kestirmesi kurulumu</h1>
+ <p style="margin:6px 0 0">"Sağlık'a kaydet" düğmesinin çalışması için bir kez yapılır, yaklaşık 5 dakika sürer. <a href="./">← Uygulamaya dön</a></p>
+</div></header>
+<main class="wrap">
+ <div class="warn">Bunlar çizimdir, ekran görüntüsü değildir. iOS sürümüne göre adlar ve yerleşim biraz farklı görünebilir. Bir eylemi bulamazsan arama kutusuna parantez içindeki İngilizce adı yaz.</div>
+
+ <section class="step">
+  <h2>1. Yeni kestirme aç</h2>
+  <p>Kestirmeler uygulamasını aç, alttan <b>Kestirmeler</b> sekmesini seç ve sağ üstteki <b>+</b> düğmesine dokun.</p>
+  <div class="ph"><div class="sb"><span>09:41</span><span>●●● 100%</span></div>
+   <div class="nav"><span>Seç</span><span class="plus hi">+</span></div>
+   <div class="big">Tüm Kestirmeler</div>
+   <div class="grid"><div class="tile" style="background:#5856d6">Eve Dönüş</div><div class="tile" style="background:#34c759">Su İç</div><div class="tile" style="background:#ff9500">Müzik</div><div class="tile" style="background:#af52de">Not Al</div></div>
+   <div class="tab"><span class="on">Kestirmeler</span><span>Otomasyon</span><span>Galeri</span></div>
+  </div>
+ </section>
+
+ <section class="step">
+  <h2>2. Adını yaz</h2>
+  <p>Üstteki ada dokun, <b>Yeniden Adlandır</b> de ve tam olarak <code>Antrenman Saglik</code> yaz. ğ ve ı kullanma, uygulama bu adı arıyor.</p>
+  <div class="ph"><div class="sb"><span>09:41</span><span>●●● 100%</span></div>
+   <div class="nav"><span>‹ Kestirmeler</span><b>Yeni Kestirme</b><span>Bitti</span></div>
+   <div class="title-ed hi"><span class="ic pk">♥</span>Antrenman Saglik|</div>
+   <div class="search">Eylem Ara</div>
+   <div class="kb"><span>q</span><span>w</span><span>e</span><span>r</span><span>t</span><span>y</span><span>u</span><span>ı</span><span>o</span><span>p</span><span>a</span><span>s</span><span>d</span><span>f</span><span>g</span><span>h</span><span>j</span><span>k</span><span>l</span><span>ş</span></div>
+  </div>
+ </section>
+
+ <section class="step">
+  <h2>3. Sözlüğü al ve kiloyu oku</h2>
+  <p><b>Eylem Ara</b>'ya "Sözlük" yaz. Önce <b>Girdiden Sözlüğü Al</b> <span class="en">(Get Dictionary from Input)</span>, sonra <b>Sözlük Değerini Al</b> <span class="en">(Get Dictionary Value)</span> ekle. Anahtar kutusuna <code>kg</code> yaz.</p>
+  <p class="en">Üstte "Kestirme Girdisini Al" satırı çıkarsa girdi türünü Metin bırak, girdi yoksa "Devam Et" seç.</p>
+  <div class="ph"><div class="sb"><span>09:41</span><span>●●● 100%</span></div>
+   <div class="nav"><span>‹</span><b>Antrenman Saglik</b><span>Bitti</span></div>
+   <div class="body">
+    <div class="act"><span class="ic gr">⇥</span><div><span class="pill">Kestirme Girdisi</span> öğesinden <b>Sözlük</b>'ü al</div></div>
+    <div class="act hi"><span class="ic gr">{}</span><div><span class="pill">Sözlük</span> içinden <span class="pill v">kg</span> anahtarının <b>Değer</b>'ini al</div></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="step">
+  <h2>4. Kilo varsa Sağlık'a yaz</h2>
+  <p><b>Eğer</b> <span class="en">(If)</span> ekle: <span class="pill">Sözlük Değeri</span> → <b>herhangi bir değere sahip</b>. Eğer'in içine <b>Sağlık Örneği Kaydet</b> <span class="en">(Log Health Sample)</span> ekle: tür <b>Ağırlık</b>, değer <span class="pill">Sözlük Değeri</span>, birim <b>kg</b>.</p>
+  <div class="ph"><div class="sb"><span>09:41</span><span>●●● 100%</span></div>
+   <div class="nav"><span>‹</span><b>Antrenman Saglik</b><span>Bitti</span></div>
+   <div class="body">
+    <div class="act"><span class="ic gr">{}</span><div><span class="pill v">kg</span> değerini al</div></div>
+    <div class="act hi"><span class="ic or">⑂</span><div><b>Eğer</b> <span class="pill">Sözlük Değeri</span> herhangi bir değere sahipse</div></div>
+    <div class="act ind hi"><span class="ic pk">♥</span><div><b>Ağırlık</b> örneği olarak <span class="pill">Sözlük Değeri</span> kg kaydet</div></div>
+    <div class="end">Yoksa</div>
+    <div class="end">Eğer Sonu</div>
+   </div>
+  </div>
+ </section>
+
+ <section class="step">
+  <h2>5. Süreyi oku</h2>
+  <p><b>Eğer Sonu</b>'nun altına yeni bir <b>Sözlük Değerini Al</b> ekle. Anahtar <code>dk</code>, sözlük olarak 3. adımdaki <span class="pill">Sözlük</span>'ü seç. Bunun için mavi kutuya dokunup "Değişken Seç" de ve en üstteki Sözlük'e dokun.</p>
+  <div class="ph"><div class="sb"><span>09:41</span><span>●●● 100%</span></div>
+   <div class="nav"><span>‹</span><b>Antrenman Saglik</b><span>Bitti</span></div>
+   <div class="body">
+    <div class="end">… 4. adımdaki blok …</div>
+    <div class="end">Eğer Sonu</div>
+    <div class="act hi"><span class="ic gr">{}</span><div><span class="pill">Sözlük</span> içinden <span class="pill v">dk</span> anahtarının <b>Değer</b>'ini al</div></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="step">
+  <h2>6. Antrenmanı Sağlık'a yaz</h2>
+  <p>İkinci bir <b>Eğer</b> ekle: <span class="pill">Sözlük Değeri</span> herhangi bir değere sahipse. İçine önce anahtarı <code>kcal</code> olan bir <b>Sözlük Değerini Al</b>, sonra <b>Antrenmanı Kaydet</b> <span class="en">(Log Workout)</span> ekle. Tür <b>Fonksiyonel Güç Antrenmanı</b>, süre <span class="pill">dk değeri</span> dakika, aktif enerji <span class="pill">kcal değeri</span>.</p>
+  <div class="ph"><div class="sb"><span>09:41</span><span>●●● 100%</span></div>
+   <div class="nav"><span>‹</span><b>Antrenman Saglik</b><span>Bitti</span></div>
+   <div class="body">
+    <div class="act"><span class="ic gr">{}</span><div><span class="pill v">dk</span> değerini al</div></div>
+    <div class="act hi"><span class="ic or">⑂</span><div><b>Eğer</b> <span class="pill">Sözlük Değeri</span> herhangi bir değere sahipse</div></div>
+    <div class="act ind"><span class="ic gr">{}</span><div><span class="pill">Sözlük</span> içinden <span class="pill v">kcal</span> değerini al</div></div>
+    <div class="act ind hi"><span class="ic pk">♥</span><div><b>Fonksiyonel Güç Antrenmanı</b> kaydet · Süre <span class="pill">dk</span> dakika · Aktif Enerji <span class="pill">kcal</span></div></div>
+    <div class="end">Yoksa</div>
+    <div class="end">Eğer Sonu</div>
+   </div>
+  </div>
+  <p class="en">"dk" ve "kcal" değerlerini seçerken mavi kutuya dokun, "Değişken Seç" de ve ilgili "Sözlük Değeri" satırına dokun. Sonra sağ üstte <b>Bitti</b>'ye bas.</p>
+ </section>
+
+ <section class="step">
+  <h2>7. Sağlık iznini ver</h2>
+  <p>Uygulamada "Sağlık'a kaydet"e ilk kez bastığında Kestirmeler açılır ve izin ister. <b>Ağırlık</b> ve <b>Antrenmanlar</b> için yazma iznini aç, sonra <b>İzin Ver</b>'e dokun.</p>
+  <div class="ph"><div class="sb"><span>09:41</span><span>●●● 100%</span></div>
+   <div class="sheet">
+    <div style="font-weight:700;font-size:17px">Sağlık Erişimi</div>
+    <div style="font-size:13px;color:#6e6e73;margin-top:4px">"Kestirmeler" aşağıdaki verileri yazmak istiyor.</div>
+    <div class="row"><span>Ağırlık</span><span class="sw"></span></div>
+    <div class="row"><span>Antrenmanlar</span><span class="sw"></span></div>
+    <div class="row" style="border:0"><span>Aktif Enerji</span><span class="sw"></span></div>
+    <span class="btn hi">İzin Ver</span>
+   </div>
+  </div>
+ </section>
+
+ <section class="step">
+  <h2>Denemek için</h2>
+  <p>Uygulamada Beslenme sekmesinde bir tartı gir ve "Kiloyu Sağlık'a kaydet"e bas. Sonra Sağlık uygulamasında <b>Göz At → Vücut Ölçümleri → Ağırlık</b> bölümüne bak. Kilo görünüyorsa kestirme çalışıyor.</p>
+ </section>
+ <footer><a href="./">← Uygulamaya dön</a></footer>
+</main>
+</body>
+</html>
