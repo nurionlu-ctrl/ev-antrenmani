@@ -173,6 +173,16 @@ main[hidden]{display:none}
  <section>
   <button class="main" id="save" style="width:100%">Antrenmanı kaydet</button>
   <p class="note" id="saved"></p>
+  <div class="card" id="hk" hidden style="margin-top:10px">
+   <h3>Sağlık'a kaydet</h3>
+   <p class="small" style="margin:4px 0 0">iPhone'daki "Antrenman Saglik" kestirmesiyle Sağlık uygulamasına Fonksiyonel Güç Antrenmanı olarak yazılır.</p>
+   <div class="calc" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px">
+    <label><span class="lbl">Süre (dk)</span><input type="number" id="hkDk" inputmode="numeric" min="5" max="180"></label>
+    <label><span class="lbl">Kalori (tahmini)</span><input type="number" id="hkK" readonly tabindex="-1"></label>
+   </div>
+   <div class="rest"><button class="main" id="hkGo">Sağlık'a kaydet</button></div>
+   <p class="small" style="margin:6px 0 0">Kalori tahminidir: kilo × süre × 5 MET ölçüsüyle hesaplanır.</p>
+  </div>
  </section>
 
  <section>
@@ -268,7 +278,7 @@ main[hidden]{display:none}
   <h2>Haftalık tartı</h2>
   <div class="card">
    <p class="small" style="margin-top:0">Haftada bir, aynı gün ve sabah aç karnına tartıl.</p>
-   <div class="rest" style="margin-top:0"><input type="number" id="wIn" inputmode="decimal" step="0.1" min="40" max="200" placeholder="kg" style="max-width:120px"><button class="main" id="wAdd">Ekle</button></div>
+   <div class="rest" style="margin-top:0"><input type="number" id="wIn" inputmode="decimal" step="0.1" min="40" max="200" placeholder="kg" style="max-width:120px"><button class="main" id="wAdd">Ekle</button><button id="wHk" hidden>Kiloyu Sağlık'a kaydet</button></div>
    <div class="trend" id="wList"></div>
   </div>
  </section>
@@ -403,7 +413,7 @@ $('nextx').onclick=()=>{const L=EX[S.day];if(cur<L.length-1)openEx(cur+1);else{c
 document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{S.rest=+b.dataset.r;save();restBtns()});
 $('fsets').addEventListener('change',ev=>{
  const t=ev.target,e=EX[S.day][cur];if(!e||t.dataset.j==null)return;const s=draftOf(e)[+t.dataset.j];
- if(t.type==='checkbox'){unlock();s.c=t.checked;if(s.c&&!s.r)s.r=String(e.fixed?e.lo:(S.week<=2?e.lo:e.hi));save();renderSets();
+ if(t.type==='checkbox'){unlock();if(t.checked&&!S.sessStart)S.sessStart=Date.now();s.c=t.checked;if(s.c&&!s.r)s.r=String(e.fixed?e.lo:(S.week<=2?e.lo:e.hi));save();renderSets();
   if(s.c){const left=draftOf(e).slice(0,nSets(e)).some(x=>!x.c);startTimer([{l:left?'Dinlen':'Hareket bitti, dinlen',s:left?'Sıradaki set: '+e.n:'Sıradaki hareket için Sonraki',d:S.rest}])}}
  else{s[t.dataset.f]=t.value;save()}
 });
@@ -418,10 +428,11 @@ $('hiit').onclick=()=>{unlock();const m=['Jumping jack (ya da yana adım)','Moun
 $('save').onclick=()=>{
  const items=EX[S.day].map(e=>({id:e.id,n:e.n,u:e.u,sets:draftOf(e).slice(0,nSets(e)).filter(s=>s.c).map(s=>({r:s.r,kg:e.kg?s.kg:''}))})).filter(x=>x.sets.length);
  if(!items.length){$('saved').textContent='Henüz işaretli set yok.';return}
- S.log.push({id:'L'+Date.now(),date:today(),day:S.day,week:S.week,items});
+ const dk=S.sessStart?Math.min(150,Math.max(10,Math.round((Date.now()-S.sessStart)/6e4)+10)):60;S.sessStart=null;
+ S.log.push({id:'L'+Date.now(),date:today(),day:S.day,week:S.week,dk,items});S.hk={dk,date:today()};
  Object.keys(S.draft).forEach(k=>{if(k.startsWith(S.day+':'))delete S.draft[k]});
  S.day=S.day==='A'?'B':'A';save();renderTop();renderList();renderHist();
- $('saved').textContent='Kaydedildi. Sıradaki gün hazır: '+S.day+' günü.';sync(false);
+ $('saved').textContent='Kaydedildi. Sıradaki gün hazır: '+S.day+' günü.';sync(false);showHK();
 };
 $('copy').onclick=()=>{const txt=JSON.stringify(S.log,null,1);try{navigator.clipboard.writeText(txt).then(()=>$('copied').textContent='Kopyalandı.',()=>$('copied').textContent='Kopyalanamadı.')}catch(e){$('copied').textContent='Kopyalanamadı.'}};
 $('hist').onclick=ev=>{const b=ev.target.closest('[data-del]');if(!b)return;const i=+b.dataset.del;if(b.dataset.sure){S.log.splice(i,1);save();renderTop();renderHist()}else{b.dataset.sure=1;b.textContent='Emin misin? Sil'}};
@@ -440,7 +451,23 @@ function calc(){
 ['nKg','nH','nA'].forEach(i=>$(i).addEventListener('input',calc));
 function renderW(){const W=S.weights||[];const mn=Math.min(...W.map(x=>x.kg)),mx=Math.max(...W.map(x=>x.kg));
  $('wList').innerHTML=W.length?W.slice(-10).map((x,i,arr)=>`<div class="tr"><span class="small" style="background:none;height:auto">${esc(x.d.slice(5))}</span><span style="width:${mx>mn?20+80*(x.kg-mn)/(mx-mn):60}%"></span><b>${esc(x.kg)}</b></div>`).join(''):'<p class="small" style="margin:6px 0 0">İlk tartıyı ekle.</p>'}
-$('wAdd').onclick=()=>{const v=parseFloat(String($('wIn').value).replace(',','.'));if(!(v>30&&v<250))return;S.weights=S.weights||[];S.weights.push({d:today(),kg:v,id:'W'+Date.now()});$('nKg').value=v;$('wIn').value='';calc();renderW();save();sync(false)};
+$('wAdd').onclick=()=>{const v=parseFloat(String($('wIn').value).replace(',','.'));if(!(v>30&&v<250))return;S.weights=S.weights||[];S.weights.push({d:today(),kg:v,id:'W'+Date.now()});$('nKg').value=v;$('wIn').value='';calc();renderW();save();sync(false);showWHk()};
+
+/* sürüm notu */
+const APPV='2';
+try{const pv=localStorage.getItem('nuri-cal-ver');if(pv&&pv!==APPV){const n=document.createElement('div');n.textContent='Uygulama güncellendi: Sağlık\'a kaydet düğmesi eklendi. Kayıtların yerinde.';n.style.cssText='position:fixed;left:12px;right:12px;top:12px;z-index:40;background:#141516;color:#fff;padding:12px 14px;border-radius:12px;font-weight:600';document.body.appendChild(n);setTimeout(()=>n.remove(),6000)}localStorage.setItem('nuri-cal-ver',APPV)}catch(e){}
+
+/* iPhone Sağlık köprüsü (Kestirmeler) */
+const SC='Antrenman Saglik';
+function curKg(){const W=S.weights||[];if(W.length)return +W[W.length-1].kg;const n=S.nut&&+String(S.nut.w).replace(',','.');return n>30?n:78}
+function weekKg(){const W=S.weights||[];if(!W.length)return null;const x=W[W.length-1];return (Date.now()-new Date(x.d+'T12:00').getTime())<7*864e5?+x.kg:null}
+function kcal(dk){return Math.round(curKg()*5*dk/60)}
+function runSC(o){const a=document.createElement('a');a.href='shortcuts://run-shortcut?name='+encodeURIComponent(SC)+'&input=text&text='+encodeURIComponent(JSON.stringify(o));document.body.appendChild(a);a.click();a.remove()}
+function showHK(){const h=S.hk;$('hk').hidden=!h;if(!h)return;$('hkDk').value=h.dk;$('hkK').value=kcal(+h.dk||0)}
+$('hkDk').addEventListener('input',()=>{if(S.hk){S.hk.dk=$('hkDk').value;save();$('hkK').value=kcal(+$('hkDk').value||0)}});
+$('hkGo').onclick=()=>{const dk=Math.max(1,Math.round(+$('hkDk').value||0));const o={dk,kcal:kcal(dk)};const k=weekKg();if(k)o.kg=k;runSC(o)};
+$('wHk').onclick=()=>{const W=S.weights||[];if(W.length)runSC({kg:+W[W.length-1].kg})};
+function showWHk(){$('wHk').hidden=!(S.weights||[]).length}
 
 /* google e-tablo eşitleme */
 function ids(){(S.log||[]).forEach((x,i)=>{if(!x.id)x.id='L'+x.date+'-'+i});(S.weights||[]).forEach((x,i)=>{if(!x.id)x.id='W'+x.d+'-'+i})}
@@ -481,7 +508,7 @@ $('rsF').onchange=async()=>{const f=$('rsF').files[0];$('rsF').value='';if(!f)re
   pend=st;$('rsMsg').textContent=st.log.length+' antrenman ve '+((st.weights||[]).length)+' tartı kaydı bulundu. Şu anki kayıtların yerine geçsin mi?';$('rsAsk').hidden=false;$('copied').textContent=''}
  catch(e){$('copied').textContent='Bu dosya bir antrenman yedeği değil.'}};
 $('rsNo').onclick=()=>{pend=null;$('rsAsk').hidden=true};
-$('rsYes').onclick=()=>{if(!pend)return;const keep=['day','week','rest','rounds','draft','log','nut','weights','tab','sync'];const n={day:'A',week:1,rest:75,rounds:8,draft:{},log:[]};keep.forEach(k=>{if(pend[k]!==undefined)n[k]=pend[k]});S=n;save();pend=null;$('rsAsk').hidden=true;startN();renderTop();renderList();renderHist();rb();$('copied').textContent='Yedek yüklendi.';startSync()};
+$('rsYes').onclick=()=>{if(!pend)return;const keep=['day','week','rest','rounds','draft','log','nut','weights','tab','sync','hk'];const n={day:'A',week:1,rest:75,rounds:8,draft:{},log:[]};keep.forEach(k=>{if(pend[k]!==undefined)n[k]=pend[k]});S=n;save();pend=null;$('rsAsk').hidden=true;startN();renderTop();renderList();renderHist();rb();$('copied').textContent='Yedek yüklendi.';startSync()};
 if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
 
 function renderHist(){
@@ -494,7 +521,7 @@ function renderHist(){
 function save(){store.set()}
 function start(d){
  const saved=store.get();if(saved&&typeof saved==='object')S=Object.assign(S,saved);
- startN();startSync();
+ startN();startSync();showHK();showWHk();
  if(d&&d.cur!=null&&d.cur>=0){renderTop();renderList();renderHist();rb();openEx(d.cur);return}
  renderTop();renderList();renderHist();rb();
 }
